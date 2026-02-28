@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student ID Card | SMKN 1 BATANG</title>
+    <link rel="stylesheet" href="profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Background -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Chotzz</a>
+        <ul class="nav-links">
+            <li><a href="index.html#home" class="nav-link">Home</a></li>
+            <li><a href="profile.html" class="nav-link active">About</a></li>
+            <li><a href="musicians.html" class="nav-link">Musisi</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ID Card Section -->
+    <section class="card-section">
+        
+        <div class="card-container" id="idCard">
+            <div class="card-inner">
+                
+                <!-- ==================== FRONT SIDE ==================== -->
+                <div class="card-face card-front">
+                    <div class="card-gloss"></div>
+                    <div class="card-shine"></div>
+                    <div class="card-border-frame"></div>
+
+                    <!-- Header Info -->
+                    <div class="card-header">
+                        <div class="logo-box">
+                            <img src="logo.png" alt="Logo" class="logo-img">
+                        </div>
+                        <div class="header-text">
+                            <p class="province">PEMERINTAH PROVINSI JAWA TENGAH</p>
+                            <p class="dinas">DINAS PENDIDIKAN DAN KEBUDAYAAN</p>
+                            <p class="school-name">SEKOLAH MENENGAH KEJURUAN<br>NEGERI 1 BATANG</p>
+                        </div>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="school-contact">
+                        <p>Jl. Ki Mangunsarkoro No 2 Telp 0285 392009 Batang 51211</p>
+                        <p>Website: smkn1batang.sch.id | Email: smksatubatang@gmail.com</p>
+                    </div>
+
+                    <!-- Red Divider -->
+                    <div class="red-divider"></div>
+
+                    <!-- MAIN CONTENT - Foto di Tengah -->
+                    <div class="card-main">
+                        <!-- Foto di Tengah -->
+                        <div class="photo-center">
+                            <div class="photo-frame-center">
+                                <img src="myphoto.jpg" alt="Foto Siswa" class="student-photo">
+                            </div>
+                        </div>
+
+                        <!-- Nama -->
+                        <h2 class="student-name">RIZKY ADITYA PRATAMA</h2>
+
+                        <!-- NISN -->
+                        <p class="student-nisn">0097215478</p>
+
+                        <!-- Jurusan -->
+                        <p class="student-jurusan">TJKT</p>
+                    </div>
+
+                    <!-- Barcode -->
+                    <div class="barcode-area">
+                        <div class="barcode-box">
+                            <img src="https://bw-barcode.com/?bcdata=AAA0097215478&bctype=Code128&height=50&width=1.5&value=0097215478" alt="Barcode">
+                        </div>
+                        <p class="barcode-text">SCAN BARCODE</p>
+                    </div>
+                </div>
+
+                <!-- ==================== BACK SIDE ==================== -->
+                <div class="card-face card-back">
+                    <div class="card-gloss"></div>
+                    <div class="card-border-frame"></div>
+
+                    <!-- Back Header dengan Box -->
+                    <div class="back-header-box">
+                        <h2 class="back-title">KARTU PELAJAR</h2>
+                        <p class="back-subtitle">IDENTITAS SISWA</p>
+                    </div>
+
+                    <!-- Back Data -->
+                    <div class="back-body">
+                        <div class="back-row">
+                            <span class="back-label">NIS</span>
+                            <span class="back-colon">:</span>
+                            <span class="back-value">12407</span>
+                        </div>
+                        <div class="back-row">
+                            <span class="back-label">NAMA</span>
+                            <span class="back-colon">:</span>
+                            <span class="back-value">RIZKY ADITYA PRATAMA</span>
+                        </div>
+                        <div class="back-row">
+                            <span class="back-label">TEMP/TGL. LAHIR</span>
+                            <span class="back-colon">:</span>
+                            <span class="back-value">PEKALONGAN, 25 JULI 2009</span>
+                        </div>
+                        <div class="back-row">
+                            <span class="back-label">JENIS KELAMIN</span>
+                            <span class="back-colon">:</span>
+                            <span class="back-value">Laki-laki</span>
+                        </div>
+                        <div class="back-row">
+                            <span class="back-label">AGAMA</span>
+                            <span class="back-colon">:</span>
+                            <span class="back-value">Islam</span>
+                        </div>
+                        <div class="back-row back-address">
+                            <span class="back-label">ALAMAT</span>
+                            <span class="back-colon">:</span>
+                            <span class="back-value">Sawahjoho RT.01 RW.01<br>Warungasem Batang</span>
+                        </div>
+                    </div>
+
+                    <!-- Signature -->
+                    <div class="signature-area">
+                        <div class="signature-left">
+                            <p class="date-text">BATANG, JUNI 2023</p>
+                            <p class="sign-title">KEPALA SMK NEGERI 1 BATANG</p>
+                            <div class="signature-space"></div>
+                            <p class="principal-name">Muji Lestari, M.Pd.</p>
+                            <p class="principal-nip">NIP. 19730812 200501 2 007</p>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="back-footer">
+                        <p class="valid-text">BERLAKU SELAMA MENJADI SISWA</p>
+                        <p class="school-text">SMK NEGERI 1 BATANG</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Hint -->
+        <div class="card-hint">
+            <p><i class="fas fa-hand-pointer"></i> Hover untuk tilt &bull; Klik untuk flip</p>
+        </div>
+
+    </section>
+
+    <script src="profile.js"></script>
+</body>
+</html>

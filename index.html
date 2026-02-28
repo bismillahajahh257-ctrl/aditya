@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Glow Orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo fade-in" data-delay="0">Chotzz</div>
+        <ul class="nav-links">
+            <li class="fade-in" data-delay="100"><a href="#home" class="nav-link">
+                <span data-text="Home">Home</span>
+            </a></li>
+            <li class="fade-in" data-delay="200"><a href="profile.html" class="nav-link">
+                <span data-text="About">About</span>
+            </a></li>
+            <li class="fade-in" data-delay="250"><a href="musicians.html" class="nav-link">
+                <span data-text="Musisi">Musisi</span>
+            </a></li>
+            <li class="fade-in" data-delay="300"><a href="contact.html" class="nav-link">
+                <span data-text="Contact">Contact</span>
+            </a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="glass-card">
+            <!-- Profile Image -->
+            <div class="profile-img-wrapper fade-in-left" data-delay="400">
+                <div class="img-border"></div>
+                <img src="myphoto.jpg" alt="My Photo" class="profile-img">
+                <div class="img-glow"></div>
+            </div>
+            
+            <!-- Text Content -->
+            <div class="card-text fade-in-right" data-delay="600">
+                <h3 class="greeting">Hello, I'm Aditya</h3>
+                <h1 class="name">
+                    <span class="letter" style="--delay: 0">Y</span>
+                    <span class="letter" style="--delay: 1">o</span>
+                    <span class="letter" style="--delay: 2">u</span>
+                    <span class="letter" style="--delay: 3">r</span>
+                    <span class="letter" style="--delay: 4"> </span>
+                    <span class="letter" style="--delay: 5">N</span>
+                    <span class="letter" style="--delay: 6">a</span>
+                    <span class="letter" style="--delay: 7">m</span>
+                    <span class="letter" style="--delay: 8">e</span>
+                </h1>
+                <p class="bio">
+                    <span class="bio-line"></span>
+                    <span class="bio-line"></span>
+                    <span class="bio-line short"></span>
+                </p>
+                <div class="button-wrapper">
+                    <a href="profile.html" class="btn">
+                        <span class="btn-text">View Profile</span>
+                        <span class="btn-icon">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator fade-in" data-delay="1000">
+        <div class="mouse">
+            <div class="wheel"></div>
+        </div>
+        <span>Scroll</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

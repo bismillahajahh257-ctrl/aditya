@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musisi Favorit | Chotzz</title>
+    <link rel="stylesheet" href="musicians.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Glow Orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+    <div class="glow-orb orb-4"></div>
+
+    <!-- Floating Music Notes -->
+    <div class="music-notes" id="musicNotes"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+            <i class="fas fa-music"></i> Chotzz
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="profile.html" class="nav-link">About</a></li>
+            <li><a href="musicians.html" class="nav-link active">Musisi</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Musicians Section -->
+    <section class="musicians-section">
+        <div class="musicians-container">
+            
+            <!-- Header -->
+            <div class="musicians-header">
+                <div class="header-icon">
+                    <i class="fab fa-spotify"></i>
+                </div>
+                <h1 class="title">
+                    <span class="title-word" style="--delay: 0">Musisi</span>
+                    <span class="title-word" style="--delay: 1">Favorit</span>
+                    <span class="title-word" style="--delay: 2">Ku</span>
+                </h1>
+                <p class="subtitle">Klik kartu untuk membuka profil Spotify mereka</p>
+                <div class="spotify-badge">
+                    <i class="fab fa-spotify"></i>
+                    <span>Powered by Spotify</span>
+                </div>
+            </div>
+
+            <!-- Musicians Grid -->
+            <div class="musicians-grid">
+                
+                <!-- Iwan Fals Card -->
+                <a href="https://open.spotify.com/artist/7LkkXDrBNVODZKIJlWGwbX" target="_blank" class="musician-card iwan-card" style="--delay: 0.3s">
+                    <div class="card-bg"></div>
+                    <div class="card-shine"></div>
+                    <div class="card-border"></div>
+                    <div class="spotify-overlay">
+                        <div class="spotify-icon">
+                            <i class="fab fa-spotify"></i>
+                        </div>
+                        <span>Buka di Spotify</span>
+                    </div>
+                    <div class="image-container">
+                        <img src="iwanfals.jpg" alt="Iwan Fals" class="musician-image">
+                        <div class="image-glow"></div>
+                        <div class="vinyl-record">
+                            <div class="vinyl-center"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="artist-header">
+                            <h3 class="musician-name">Iwan Fals</h3>
+                            <div class="verified-badge">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                        <p class="musician-genre">Folk • Rock • Pop</p>
+                        <p class="musician-desc">Legenda musik Indonesia dengan lagu-lagu protes sosial yang menyentuh hati rakyat.</p>
+                        <div class="stats-row">
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span>7.7M+ Followers</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-headphones"></i>
+                                <span>Monthly Listeners</span>
+                            </div>
+                        </div>
+                        <div class="songs-section">
+                            <p class="songs-label">Lagu Populer</p>
+                            <div class="songs-list">
+                                <span class="song-tag">Bongkar</span>
+                                <span class="song-tag">Ibu</span>
+                                <span class="song-tag">Yang Terlupakan</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Pidi Baiq Card -->
+                <a href="https://open.spotify.com/artist/6QR072SvyOLDQYYlplI4Ll" target="_blank" class="musician-card pidi-card" style="--delay: 0.5s">
+                    <div class="card-bg"></div>
+                    <div class="card-shine"></div>
+                    <div class="card-border"></div>
+                    <div class="spotify-overlay">
+                        <div class="spotify-icon">
+                            <i class="fab fa-spotify"></i>
+                        </div>
+                        <span>Buka di Spotify</span>
+                    </div>
+                    <div class="image-container">
+                        <img src="pidibaiq.jpg" alt="Pidi Baiq" class="musician-image">
+                        <div class="image-glow"></div>
+                        <div class="vinyl-record">
+                            <div class="vinyl-center"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="artist-header">
+                            <h3 class="musician-name">Pidi Baiq</h3>
+                            <div class="verified-badge">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                        <p class="musician-genre">Indonesian Folk • Acoustic</p>
+                        <p class="musician-desc">Penulis dan musisi Bandung yang terkenal dengan karya "Dilan" dan lagu-lagu penuh kenangan.</p>
+                        <div class="stats-row">
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span>500K+ Followers</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-headphones"></i>
+                                <span>Monthly Listeners</span>
+                            </div>
+                        </div>
+                        <div class="songs-section">
+                            <p class="songs-label">Lagu Populer</p>
+                            <div class="songs-list">
+                                <span class="song-tag">Di Ini Januari</span>
+                                <span class="song-tag">Dan Bandung</span>
+                                <span class="song-tag">Tenang Saja</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Hindia Card -->
+                <a href="https://open.spotify.com/artist/51kyrUsAVqUBcoDEMFkX12" target="_blank" class="musician-card hindia-card" style="--delay: 0.7s">
+                    <div class="card-bg"></div>
+                    <div class="card-shine"></div>
+                    <div class="card-border"></div>
+                    <div class="spotify-overlay">
+                        <div class="spotify-icon">
+                            <i class="fab fa-spotify"></i>
+                        </div>
+                        <span>Buka di Spotify</span>
+                    </div>
+                    <div class="image-container">
+                        <img src="hindia.jpg" alt="Hindia" class="musician-image">
+                        <div class="image-glow"></div>
+                        <div class="vinyl-record">
+                            <div class="vinyl-center"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="artist-header">
+                            <h3 class="musician-name">Hindia</h3>
+                            <div class="verified-badge">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                        <p class="musician-genre">Indie Pop • Alternative</p>
+                        <p class="musician-desc">Baskara Putra, vokalis .Feast yang sukses dengan proyek solonya yang penuh emosi.</p>
+                        <div class="stats-row">
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span>3M+ Followers</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-headphones"></i>
+                                <span>Monthly Listeners</span>
+                            </div>
+                        </div>
+                        <div class="songs-section">
+                            <p class="songs-label">Lagu Populer</p>
+                            <div class="songs-list">
+                                <span class="song-tag">Evaluasi</span>
+                                <span class="song-tag">Secukupnya</span>
+                                <span class="song-tag">Rumah Ke Rumah</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Daniel Caesar Card -->
+                <a href="https://open.spotify.com/artist/20wkVLutqVOYrc0kxFs7rA" target="_blank" class="musician-card daniel-card" style="--delay: 0.9s">
+                    <div class="card-bg"></div>
+                    <div class="card-shine"></div>
+                    <div class="card-border"></div>
+                    <div class="spotify-overlay">
+                        <div class="spotify-icon">
+                            <i class="fab fa-spotify"></i>
+                        </div>
+                        <span>Buka di Spotify</span>
+                    </div>
+                    <div class="image-container">
+                        <img src="danielcaesar.jpg" alt="Daniel Caesar" class="musician-image">
+                        <div class="image-glow"></div>
+                        <div class="vinyl-record">
+                            <div class="vinyl-center"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="artist-header">
+                            <h3 class="musician-name">Daniel Caesar</h3>
+                            <div class="verified-badge">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                        <p class="musician-genre">R&B • Soul • Gospel</p>
+                        <p class="musician-desc">Penyanyi R&B asal Kanada dengan suara lembut dan lirik mendalam tentang cinta.</p>
+                        <div class="stats-row">
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span>12M+ Followers</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-headphones"></i>
+                                <span>Monthly Listeners</span>
+                            </div>
+                        </div>
+                        <div class="songs-section">
+                            <p class="songs-label">Lagu Populer</p>
+                            <div class="songs-list">
+                                <span class="song-tag">Best Part</span>
+                                <span class="song-tag">Get You</span>
+                                <span class="song-tag">Japanese Denim</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Decorative Elements -->
+            <div class="decoration">
+                <div class="circle circle-1"></div>
+                <div class="circle circle-2"></div>
+                <div class="sound-wave">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with <i class="fas fa-heart"></i> by Chotzz • Data from Spotify</p>
+    </footer>
+
+    <script src="musicians.js"></script>
+</body>
+</html>

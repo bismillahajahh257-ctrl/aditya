@@ -1,0 +1,585 @@
+/* ========================================
+   Variables
+   ======================================== */
+:root {
+    --primary: #1e40af;
+    --primary-dark: #1e3a8a;
+    --red: #dc2626;
+    --white: #ffffff;
+    --gray: #64748b;
+    --dark: #0f172a;
+    --blue-1: #3b82f6;
+    --blue-2: #1d4ed8;
+    --blue-3: #60a5fa;
+    --blue-4: #93c5fd;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* ========================================
+   Background
+   ======================================== */
+.bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.3;
+    z-index: -1;
+    animation: orbFloat 10s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 500px; height: 500px;
+    background: #3b82f6;
+    top: -200px; left: -150px;
+}
+
+.orb-2 {
+    width: 400px; height: 400px;
+    background: #1e40af;
+    bottom: -100px; right: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, 50px); }
+}
+
+/* ========================================
+   Navbar
+   ======================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+}
+
+.nav-logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    position: relative;
+}
+
+.nav-logo::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    transition: width 0.4s ease;
+}
+
+.nav-logo:hover::after {
+    width: 100%;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--gray);
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--white);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* ========================================
+   Card Section
+   ======================================== */
+.card-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px 50px;
+    perspective: 1200px;
+}
+
+/* ========================================
+   3D Card Container
+   ======================================== */
+.card-container {
+    width: 340px;
+    height: 530px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ========================================
+   Card Faces - Low Poly Triangle
+   ======================================== */
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* Low Poly Background */
+.low-poly-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+        /* Triangle 1 */
+        linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #1d4ed8 100%) 0% 0% / 35% 35%,
+        /* Triangle 2 */
+        linear-gradient(225deg, #93c5fd 0%, #60a5fa 50%, #3b82f6 100%) 100% 0% / 40% 40%,
+        /* Triangle 3 */
+        linear-gradient(315deg, #dbeafe 0%, #93c5fd 50%, #60a5fa 100%) 100% 100% / 45% 45%,
+        /* Triangle 4 */
+        linear-gradient(45deg, #eff6ff 0%, #dbeafe 50%, #93c5fd 100%) 0% 100% / 50% 50%,
+        /* Base */
+        linear-gradient(180deg, #bfdbfe 0%, #93c5fd 100%);
+    background-blend-mode: normal, normal, normal, normal, normal;
+}
+
+/* Alternative: CSS Triangle Pattern */
+.triangle-pattern {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+        conic-gradient(from 30deg at 50% 50%, #60a5fa 0deg, #3b82f6 60deg, #93c5fd 120deg, #60a5fa 180deg, #3b82f6 240deg, #93c5fd 300deg, #60a5fa 360deg);
+    opacity: 0.15;
+}
+
+/* Triangle shapes overlay */
+.triangles {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+        linear-gradient(120deg, rgba(59, 130, 246, 0.1) 25%, transparent 25%),
+        linear-gradient(240deg, rgba(59, 130, 246, 0.1) 25%, transparent 25%),
+        linear-gradient(120deg, rgba(96, 165, 250, 0.1) 25%, transparent 25%),
+        linear-gradient(240deg, rgba(96, 165, 250, 0.1) 25%, transparent 25%);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 0, 7.5px 15px, 22.5px 15px;
+}
+
+/* Geometric shapes */
+.geo-shapes {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    overflow: hidden;
+}
+
+.geo-shapes::before,
+.geo-shapes::after {
+    content: '';
+    position: absolute;
+    width: 0; height: 0;
+    border-style: solid;
+}
+
+.geo-shapes::before {
+    top: 10%; left: -20%;
+    border-width: 80px 120px 80px 0;
+    border-color: transparent rgba(59, 130, 246, 0.08) transparent transparent;
+    transform: rotate(15deg);
+}
+
+.geo-shapes::after {
+    bottom: 5%; right: -25%;
+    border-width: 100px 0 100px 150px;
+    border-color: transparent transparent transparent rgba(147, 197, 253, 0.08);
+    transform: rotate(-10deg);
+}
+
+/* Card base gradient */
+.card-face {
+    background: linear-gradient(160deg, 
+        #e0f2fe 0%, 
+        #bae6fd 20%, 
+        #7dd3fc 40%, 
+        #38bdf8 60%, 
+        #0ea5e9 80%, 
+        #0284c7 100%
+    );
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+}
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+/* Plastic Effects */
+.card-gloss {
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 40%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.card-shine {
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.5) 50%, transparent 60%);
+    transform: rotate(25deg);
+    pointer-events: none;
+    z-index: 6;
+    animation: shine 6s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0%, 100% { transform: rotate(25deg) translateX(-150%); }
+    50% { transform: rotate(25deg) translateX(150%); }
+}
+
+.card-border-frame {
+    position: absolute;
+    top: 5px; left: 5px; right: 5px; bottom: 5px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* ========================================
+   Front Side
+   ======================================== */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px 0;
+}
+
+.logo-box {
+    width: 36px; height: 36px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: white;
+    padding: 3px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.logo-img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.header-text { text-align: left; }
+
+.province {
+    font-size: 0.45rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.dinas {
+    font-size: 0.45rem;
+    color: var(--gray);
+}
+
+.school-name {
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1.3;
+}
+
+.school-contact {
+    padding: 6px 12px;
+    text-align: center;
+}
+
+.school-contact p {
+    font-size: 0.38rem;
+    color: var(--gray);
+    line-height: 1.4;
+}
+
+.red-divider {
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--red) 50%, var(--primary) 100%);
+    margin: 6px 15px;
+    border-radius: 2px;
+}
+
+/* ========================================
+   MAIN CONTENT - Foto Tengah
+   ======================================== */
+.card-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 12px 0;
+    text-align: center;
+}
+
+.photo-center { margin-bottom: 10px; }
+
+.photo-frame-center {
+    width: 95px;
+    height: 115px;
+    border: 3px solid white;
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.student-photo {
+    width: 100%; height: 100%;
+    object-fit: cover;
+}
+
+.student-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+}
+
+.student-nisn {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+}
+
+.student-jurusan {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--blue-1) 100%);
+    padding: 4px 14px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(29, 78, 216, 0.3);
+}
+
+/* Barcode */
+.barcode-area {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 0 15px;
+}
+
+.barcode-box {
+    background: white;
+    padding: 4px 10px;
+    display: inline-block;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.barcode-box img { height: 30px; }
+
+.barcode-text {
+    font-size: 0.5rem;
+    color: var(--dark);
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+/* ========================================
+   Back Side
+   ======================================== */
+
+/* Box IDENTITAS SISWA */
+.back-header-box {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    margin: 12px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.4);
+}
+
+.back-header-box .back-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 2px;
+}
+
+.back-header-box .back-subtitle {
+    font-size: 0.6rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.back-body {
+    padding: 10px 18px;
+}
+
+.back-row {
+    display: flex;
+    margin-bottom: 6px;
+    font-size: 0.65rem;
+}
+
+.back-label {
+    font-weight: 600;
+    color: var(--dark);
+    min-width: 80px;
+}
+
+.back-colon {
+    color: var(--gray);
+    margin-right: 4px;
+}
+
+.back-value {
+    font-weight: 500;
+    color: var(--dark);
+    flex: 1;
+}
+
+.back-address .back-value { line-height: 1.4; }
+
+/* Signature */
+.signature-area {
+    padding: 8px 18px;
+    text-align: center;
+}
+
+.signature-left {
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 6px;
+}
+
+.date-text {
+    font-size: 0.55rem;
+    color: var(--gray);
+    margin-bottom: 2px;
+}
+
+.sign-title {
+    font-size: 0.55rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 18px;
+}
+
+.signature-space { height: 18px; }
+
+.principal-name {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--dark);
+    font-style: italic;
+}
+
+.principal-nip {
+    font-size: 0.5rem;
+    color: var(--gray);
+}
+
+/* Footer */
+.back-footer {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 0 15px;
+}
+
+.valid-text {
+    font-size: 0.5rem;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.school-text {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-top: 2px;
+}
+
+/* Hint */
+.card-hint {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.card-hint p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Responsive */
+@media (max-width: 380px) {
+    .card-container { width: 300px; height: 480px; }
+    .photo-frame-center { width: 80px; height: 100px; }
+    .student-name { font-size: 0.85rem; }
+}

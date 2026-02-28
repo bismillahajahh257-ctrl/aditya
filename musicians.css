@@ -1,0 +1,932 @@
+/* ========================================
+   CSS Variables & Reset
+   ======================================== */
+:root {
+    --bg-dark: #0f172a;
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-hover: rgba(255, 255, 255, 0.15);
+    --text-white: #ffffff;
+    --text-gray: #94a3b8;
+    --text-light: #cbd5e1;
+    
+    /* Spotify Colors */
+    --spotify-green: #1db954;
+    --spotify-green-dark: #1ed760;
+    --spotify-black: #191414;
+    
+    /* Artist Brand Colors */
+    --iwan-color: #dc2626;
+    --iwan-gradient: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    --pidi-color: #059669;
+    --pidi-gradient: linear-gradient(135deg, #059669 0%, #047857 100%);
+    --hindia-color: #7c3aed;
+    --hindia-gradient: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+    --daniel-color: #0891b2;
+    --daniel-gradient: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ========================================
+   Animated Background Orbs
+   ======================================== */
+.glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.35;
+    z-index: -1;
+    animation: orbFloat 20s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 600px;
+    height: 600px;
+    background: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
+    top: -250px;
+    left: -150px;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+    bottom: -150px;
+    right: -150px;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -10s;
+    opacity: 0.2;
+}
+
+.orb-4 {
+    width: 350px;
+    height: 350px;
+    background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+    bottom: 30%;
+    left: 5%;
+    animation-delay: -15s;
+    opacity: 0.25;
+}
+
+@keyframes orbFloat {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(60px, -40px) scale(1.1);
+    }
+    50% {
+        transform: translate(-40px, 60px) scale(0.95);
+    }
+    75% {
+        transform: translate(-60px, -30px) scale(1.05);
+    }
+}
+
+/* ========================================
+   Floating Music Notes
+   ======================================== */
+.music-notes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.music-note {
+    position: absolute;
+    font-size: 1.5rem;
+    color: rgba(29, 185, 84, 0.15);
+    animation: noteFloat 18s infinite linear;
+    opacity: 0;
+}
+
+@keyframes noteFloat {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   Navbar
+   ======================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 8%;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    animation: slideDown 0.8s ease forwards;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.nav-logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.nav-logo i {
+    color: var(--spotify-green);
+    font-size: 1.4rem;
+}
+
+.nav-logo:hover {
+    color: var(--spotify-green);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-gray);
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 0.5rem 0;
+    transition: all 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--spotify-green), var(--spotify-green-dark));
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text-white);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* ========================================
+   Musicians Section
+   ======================================== */
+.musicians-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px 80px;
+    position: relative;
+}
+
+.musicians-container {
+    max-width: 1400px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   Header
+   ======================================== */
+.musicians-header {
+    margin-bottom: 3.5rem;
+}
+
+.header-icon {
+    font-size: 3.5rem;
+    color: var(--spotify-green);
+    margin-bottom: 1rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.title-word {
+    display: inline-block;
+    background: linear-gradient(135deg, #fff 0%, var(--spotify-green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: wordReveal 0.8s ease forwards;
+    animation-delay: calc(var(--delay) * 0.15s + 0.3s);
+}
+
+@keyframes wordReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+    animation-delay: 0.8s;
+    margin-bottom: 1rem;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.spotify-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(29, 185, 84, 0.15);
+    border: 1px solid rgba(29, 185, 84, 0.3);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: var(--spotify-green);
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+    animation-delay: 1s;
+}
+
+.spotify-badge i {
+    font-size: 1rem;
+}
+
+/* ========================================
+   Musicians Grid
+   ======================================== */
+.musicians-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    perspective: 1500px;
+}
+
+/* ========================================
+   Musician Card
+   ======================================== */
+.musician-card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(80px) rotateX(15deg);
+    animation: cardReveal 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation-delay: var(--delay);
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-decoration: none;
+    display: block;
+}
+
+@keyframes cardReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+.musician-card:hover {
+    transform: translateY(-15px) scale(1.02);
+}
+
+.card-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    transition: all 0.4s ease;
+}
+
+.musician-card:hover .card-bg {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.card-border {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 2px;
+    background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.musician-card:hover .card-border {
+    opacity: 1;
+}
+
+.card-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.15) 50%,
+        transparent 60%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.7s ease;
+    border-radius: 24px;
+    z-index: 2;
+}
+
+.musician-card:hover .card-shine {
+    transform: translateX(100%);
+}
+
+/* ========================================
+   Spotify Overlay
+   ======================================== */
+.spotify-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(29, 185, 84, 0.9);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 10;
+    border-radius: 24px;
+}
+
+.musician-card:hover .spotify-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.spotify-icon {
+    width: 70px;
+    height: 70px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+.spotify-icon i {
+    font-size: 2.5rem;
+    color: var(--spotify-green);
+    margin-left: 3px;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.spotify-overlay span {
+    color: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   Image Container
+   ======================================== */
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 24px 24px 0 0;
+}
+
+.musician-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.6s ease;
+}
+
+.musician-card:hover .musician-image {
+    transform: scale(1.1);
+    filter: brightness(0.7);
+}
+
+.image-glow {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    mix-blend-mode: overlay;
+}
+
+.iwan-card .image-glow {
+    background: radial-gradient(circle at center, rgba(220, 38, 38, 0.5) 0%, transparent 70%);
+}
+
+.pidi-card .image-glow {
+    background: radial-gradient(circle at center, rgba(5, 150, 105, 0.5) 0%, transparent 70%);
+}
+
+.hindia-card .image-glow {
+    background: radial-gradient(circle at center, rgba(124, 58, 237, 0.5) 0%, transparent 70%);
+}
+
+.daniel-card .image-glow {
+    background: radial-gradient(circle at center, rgba(8, 145, 178, 0.5) 0%, transparent 70%);
+}
+
+.musician-card:hover .image-glow {
+    opacity: 1;
+}
+
+/* ========================================
+   Vinyl Record Animation
+   ======================================== */
+.vinyl-record {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 140px;
+    height: 140px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #333 50%, #1a1a1a 100%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.5s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vinyl-record::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle at center,
+        #222 0px,
+        #222 2px,
+        #111 2px,
+        #111 4px
+    );
+}
+
+.vinyl-center {
+    width: 40px;
+    height: 40px;
+    background: var(--spotify-green);
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    border: 3px solid #1a1a1a;
+}
+
+.musician-card:hover .vinyl-record {
+    opacity: 1;
+    right: 20px;
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: translateY(-50%) rotate(0deg);
+    }
+    to {
+        transform: translateY(-50%) rotate(360deg);
+    }
+}
+
+/* ========================================
+   Card Content
+   ======================================== */
+.card-content {
+    position: relative;
+    padding: 1.5rem;
+    text-align: left;
+    z-index: 3;
+}
+
+.artist-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.4rem;
+}
+
+.musician-name {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-white);
+    transition: color 0.3s ease;
+}
+
+.verified-badge {
+    width: 20px;
+    height: 20px;
+    background: var(--spotify-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.verified-badge i {
+    font-size: 0.65rem;
+    color: white;
+}
+
+.musician-genre {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+}
+
+.musician-desc {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* ========================================
+   Stats Row
+   ======================================== */
+.stats-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+}
+
+.stat i {
+    color: var(--spotify-green);
+    font-size: 0.8rem;
+}
+
+/* ========================================
+   Famous Songs
+   ======================================== */
+.songs-section {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.songs-label {
+    font-size: 0.7rem;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.6rem;
+}
+
+.songs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.song-tag {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-light);
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.iwan-card .song-tag:hover {
+    background: var(--iwan-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.pidi-card .song-tag:hover {
+    background: var(--pidi-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.hindia-card .song-tag:hover {
+    background: var(--hindia-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.daniel-card .song-tag:hover {
+    background: var(--daniel-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   Decorative Elements
+   ======================================== */
+.decoration {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.circle-1 {
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    right: -100px;
+    animation: rotate 30s linear infinite;
+}
+
+.circle-2 {
+    width: 300px;
+    height: 300px;
+    bottom: -50px;
+    left: -50px;
+    animation: rotate 25s linear infinite reverse;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Sound Wave Animation */
+.sound-wave {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.3;
+}
+
+.sound-wave span {
+    width: 4px;
+    background: var(--spotify-green);
+    border-radius: 2px;
+    animation: soundWave 1s ease-in-out infinite;
+}
+
+.sound-wave span:nth-child(1) { height: 15px; animation-delay: 0s; }
+.sound-wave span:nth-child(2) { height: 25px; animation-delay: 0.1s; }
+.sound-wave span:nth-child(3) { height: 35px; animation-delay: 0.2s; }
+.sound-wave span:nth-child(4) { height: 25px; animation-delay: 0.3s; }
+.sound-wave span:nth-child(5) { height: 15px; animation-delay: 0.4s; }
+
+@keyframes soundWave {
+    0%, 100% {
+        transform: scaleY(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scaleY(1.5);
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.2rem;
+    text-align: center;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent);
+    z-index: 10;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 1.5s;
+}
+
+.footer p {
+    color: var(--text-gray);
+    font-size: 0.85rem;
+}
+
+.footer i {
+    color: #ef4444;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 968px) {
+    .title {
+        font-size: 2.8rem;
+    }
+    
+    .musicians-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .image-container {
+        height: 260px;
+    }
+    
+    .nav-links {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar {
+        padding: 1rem 5%;
+    }
+    
+    .nav-logo {
+        font-size: 1.3rem;
+    }
+    
+    .nav-links {
+        gap: 1rem;
+    }
+    
+    .nav-link {
+        font-size: 0.85rem;
+    }
+    
+    .title {
+        font-size: 2.2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .musicians-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .image-container {
+        height: 280px;
+    }
+    
+    .musician-name {
+        font-size: 1.4rem;
+    }
+    
+    .spotify-overlay span {
+        font-size: 1rem;
+    }
+    
+    .sound-wave {
+        display: none;
+    }
+}
